@@ -1,0 +1,35 @@
+services:
+  db:
+    image: mariadb:10.11
+    container_name: osticket_db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: !ChangeMe123
+      MYSQL_DATABASE: osticket
+      MYSQL_USER: osticket_user
+      MYSQL_PASSWORD: !ChangeMe123
+    volumes:
+      - osticket_db_data:/var/lib/mysql
+
+  osticket:
+    image: devinsolutions/osticket:latest
+    container_name: osticket_app
+    restart: unless-stopped
+    depends_on:
+      - db
+    ports:
+      - "8080:80"
+    environment:
+      MYSQL_HOST: db
+      MYSQL_DATABASE: osticket
+      MYSQL_USER: osticket_user
+      MYSQL_PASSWORD: !ChangeMe123
+      ADMIN_FIRSTNAME: Carmi
+      ADMIN_LASTNAME: Admin
+      ADMIN_EMAIL: admin@example.com
+      ADMIN_USERNAME: osticket_admin
+      ADMIN_PASSWORD: !ChangeMe123
+      INSTALL_SECRET: ChangeMeSecret123
+
+volumes:
+  osticket_db_data:
